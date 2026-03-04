@@ -7,9 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class AppController {
 
   @GetMapping("/app")
-  public String index(){
-
-
+  public String index() {
+    int value = 10 / 0;
     return "ok 200";
   }
 }
