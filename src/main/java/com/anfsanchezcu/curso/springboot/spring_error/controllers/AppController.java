@@ -8,7 +8,9 @@ public class AppController {
 
   @GetMapping("/app")
   public String index() {
-    int value = 10 / 0;
+    // int value = 10 / 0;
+    int value = Integer.parseInt("10x");
+    System.out.println(value);
     return "ok 200";
   }
 }
