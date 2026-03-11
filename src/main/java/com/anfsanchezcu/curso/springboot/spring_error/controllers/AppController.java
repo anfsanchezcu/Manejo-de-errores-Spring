@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.anfsanchezcu.curso.springboot.spring_error.exceptions.UserNotFoundException;
 import com.anfsanchezcu.curso.springboot.spring_error.models.domain.User;
 import com.anfsanchezcu.curso.springboot.spring_error.services.UserService;
 
@@ -26,6 +27,7 @@ public class AppController {
 
   @GetMapping("/show/{id}")
   public User show(@PathVariable(name = "id") Long id) {
-    return userService.finById(id);
+    User user = userService.finById(id).orElseThrow(()->new UserNotFoundException("Error el usuario no existe"));
+    return user;
   }
 }

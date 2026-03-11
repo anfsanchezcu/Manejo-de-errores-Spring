@@ -2,6 +2,7 @@ package com.anfsanchezcu.curso.springboot.spring_error.services;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -27,8 +28,9 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
-  public User finById(Long id) {
-    return users.stream().filter(u -> u.getId().equals(id)).findFirst().orElse(null);
+  public Optional<User> finById(Long id) {
+    User user = users.stream().filter(u -> u.getId().equals(id)).findFirst().orElse(null);
+    return Optional.ofNullable(user);  
   }
 
 }
